@@ -69,7 +69,7 @@ namespace Memoria.ClassData
             {
                 for (int i = 0; i < accounts.Count; i++)
                 {
-                    string accountData = ($"{accounts[i].username},{accounts[i].encodedPassword},{accounts[i].email},{accounts[i].service},{accounts[i].websiteURL},{accounts[i].phonenumber},{accounts[i].notes}");
+                    string accountData = ($"{accounts[i].encodedUsername},{accounts[i].encodedPassword},{accounts[i].encodedEmail},{accounts[i].service},{accounts[i].websiteURL},{accounts[i].phonenumber},{accounts[i].encodedNotes}");
                     sw.WriteLine(accountData);
                 }
                 sw.Close();

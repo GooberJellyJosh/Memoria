@@ -66,7 +66,7 @@ namespace Memoria
                 {
                     // Makes password visible.
                     case false:
-                        Password_Textbox.Text = StoredAccount.DecodePassword(selectedAccount.encodedPassword);
+                        Password_Textbox.Text = StoredAccount.Decode(selectedAccount.encodedPassword);
                         Password_Textbox.Effect = null;
                         passwordVisible = true;
                         break;
@@ -125,7 +125,7 @@ namespace Memoria
         static bool EditModeActive = false;
         private void ToggleEditModeButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(selectedAccount.username))
+            if (!(string.IsNullOrWhiteSpace(selectedAccount.username) && string.IsNullOrWhiteSpace(selectedAccount.encodedPassword) && string.IsNullOrWhiteSpace(selectedAccount.email)))
             {
                 switch (EditModeActive)
                 {
@@ -136,7 +136,7 @@ namespace Memoria
                         Search_Textbox.IsEnabled = false;
                         DeleteButton.Visibility = Visibility.Visible;
 
-                        Password_Textbox.Text = StoredAccount.DecodePassword(selectedAccount.encodedPassword);
+                        Password_Textbox.Text = StoredAccount.Decode(selectedAccount.encodedPassword);
                         Password_Textbox.Effect = null;
                         passwordVisible = true;
                         TogglePasswordButton.IsEnabled = false;
@@ -176,14 +176,16 @@ namespace Memoria
                         RetrieveAllAccounts(accounts);
 
                         StoredAccount updatedInfo = new StoredAccount();
-                        updatedInfo.username = Username_Textbox.Text;
-                        updatedInfo.encodedPassword = StoredAccount.EncodePassword(Password_Textbox.Text);
-                        updatedInfo.email = Email_Textbox.Text;
+                        updatedInfo.encodedUsername = StoredAccount.Encode(Username_Textbox.Text);
+                        updatedInfo.encodedPassword = StoredAccount.Encode(Password_Textbox.Text);
+                        updatedInfo.encodedEmail = StoredAccount.Encode(Email_Textbox.Text);
                         updatedInfo.service = Service_Textbox.Text;
                         updatedInfo.websiteURL = WebsiteURL_Textbox.Text;
                         updatedInfo.phonenumber = PhoneNumber_Textbox.Text;
-                        updatedInfo.notes = Notes_Textbox.Text;
+                        updatedInfo.encodedNotes = StoredAccount.Encode(Notes_Textbox.Text);
                         accounts[selectedAccountIndex] = updatedInfo;
+
+                        Debug.WriteLine("Info updated to: " + updatedInfo.notes + updatedInfo.encodedNotes);
 
                         bool accountsSaved = CurrentUser.SaveEditedAccounts(accounts);
                         if (accountsSaved)
@@ -191,10 +193,10 @@ namespace Memoria
                             MessageBox.Show("Account Successfully Updated.");
                             ResetEverythingBackToNormal();
                         }
-                        else { MessageBox.Show("Error 293: System interrupted. Please consult \"Potential Error Fixes\" file, as data loss may have occured."); }
+                        else { MessageBox.Show("Error 293: System interrupted. Please consult \"Potential Error Fixes\" file, as data loss may have occurred."); }
                         break;
                     case MessageBoxResult.No:
-                        MessageBox.Show("No? NO?? NOOOO???? Thanks for wasting my time, dickwad.\n\n- Computer");
+                        MessageBox.Show("No? NO?? NOOOO???? Thanks for wasting my time, loser.\n\n- Computer");
                         break;
                 }
             }
@@ -239,7 +241,7 @@ namespace Memoria
         // Copy Password Button
         private void CopyPasswordButton_Click( object sender, EventArgs e)
         {
-            System.Windows.Clipboard.SetText(StoredAccount.DecodePassword(selectedAccount.encodedPassword));
+            System.Windows.Clipboard.SetText(StoredAccount.Decode(selectedAccount.encodedPassword));
         }
         //---METHODS---
 
@@ -257,13 +259,18 @@ namespace Memoria
                         string[] lineParts = line.Split(',');
                         if (lineParts.Length > 1)
                         {
-                            account.username = lineParts[0];
+                            account.encodedUsername = lineParts[0];
                             account.encodedPassword = lineParts[1];
-                            account.email = lineParts[2];
+                            account.encodedEmail = lineParts[2];
+                            account.encodedNotes = lineParts[6];
+
+                            account.username = StoredAccount.Decode(lineParts[0]);
+                            account.email = StoredAccount.Decode(lineParts[2]);
                             account.service = lineParts[3];
                             account.websiteURL = lineParts[4];
                             account.phonenumber = lineParts[5];
-                            account.notes = lineParts[6];
+                            account.notes = StoredAccount.Decode(lineParts[6]);
+
 
                             list.Add(account);
                         }
