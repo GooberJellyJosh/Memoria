@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="Memoria.CreateAccountInvoiceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Memoria"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FFD14848" Offset="0"/>
+                <GradientStop Color="#FFCBF3F2" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <!--COLUMNS-->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+        </Grid.ColumnDefinitions>
+        <!--ROWS-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
+        </Grid.RowDefinitions>
+        <!--LABELS-->
+        <Label Content="Please Create Account Below" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontFamily="/Assets/Fonts/#Magneto" FontSize="36" />
+        <!--TEXTBOXES-->
+        <TextBox x:Name="Username_Textbox" Text="Username" Grid.Column="1" Grid.Row="2" Background="White" Width="150" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,30" FontFamily="Bahnschrift SemiBold" Padding="0,2,0,0" />
+        <TextBox x:Name="Password_TextBox" Text="Password" Grid.Column="1" Grid.Row="2" Background="White" Width="150" Height="20" VerticalAlignment="Center" Margin="0,30,0,0" FontFamily="Bahnschrift SemiBold" Padding="0,2,0,0" />
+        <!--BUTTONS-->
+        <Button Click="CreateAccountButton_Click" Content="CREATE ACCOUNT" Grid.Column="1" Grid.Row="3" FontFamily="Bahnschrift SemiBold" HorizontalAlignment="Center" VerticalAlignment="Top" Width="150" Height="30" Background="#FFCCD4D3" />
+        <Button Click="BackButton_Click" Content="Back" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,4,0,0" FontFamily="Bahnschrift SemiBold" FontSize="11" Background="#FFCF8B8B" Padding="15,5,15,5" />
+    </Grid>
+</UserControl>
