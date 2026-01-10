@@ -40,13 +40,13 @@ namespace Memoria
         }
 
         //---BUTTON CLICKS---
-        //Back button click
+        // Back button click
         private void BackButton_Click(object sender, EventArgs e)
         {
             Window window = Window.GetWindow(this);
             window.Content = new LoginView();
         }
-        //ForgotPassword button click
+        // ForgotPassword button click
         private void ForgotPasswordButton_Click(Object sender, EventArgs e)
         {
             MessageBoxResult result = MessageBox.Show("Why did you forget? Are you stupid?", "Forgot Password", MessageBoxButton.YesNo);
@@ -60,7 +60,7 @@ namespace Memoria
                     break;
             }
         }
-        //Login button click
+        // Login button click
         private void LoginButton_Click(Object sender, EventArgs args)
         {
             string username = usernameTextbox.Text;
@@ -93,7 +93,7 @@ namespace Memoria
 
         //---METHODS---
 
-        //Method to check if an account with the username entered exists.
+        // Method to check if an account with the username entered exists.
         static bool DoesAccountExist(string username)
         {
             string filePath = GetFilePath();

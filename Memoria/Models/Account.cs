@@ -11,19 +11,19 @@ namespace Memoria.Data
 {
     internal class Account
     {
-        //Properties
+        // Properties
         private string _username { get; set; }
         private string _password { get; set; }
 
-        //Constructor
+        // Constructor
         public Account(string username, string password)
         {
             _username = username;
             _password = password;
         }
 
-        //Methods
-        //Method to store account data
+        // Methods
+        // Method to store account data
         public void StoreAccountData()
         {
             {
@@ -55,7 +55,7 @@ namespace Memoria.Data
                 }
             }
         }
-        //Method to create the data file path
+        // Method to create the data file path
         static string GetFilePath(int number)
         {
             string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
@@ -90,7 +90,7 @@ namespace Memoria.Data
 
             return filePath2;
         }
-        //Method to check if username already exists
+        // Method to check if username already exists
         static bool DoesAccountExist(string username)
         {
             lock (typeof(Account))
@@ -125,7 +125,7 @@ namespace Memoria.Data
             }
         }
 
-        //Method to check if file exists
+        // Method to check if file exists
         static bool DoesFileExist()
         {
             string filepath = GetFilePath(2);
@@ -136,9 +136,11 @@ namespace Memoria.Data
             else { return true; }
         }
 
-        //Method to create data file for respective account.
-        //This is where it will store the data for all of the user's accounts.
-        //Not to be confused with the login data for this program, which is stored in UserData.txt.
+        /// <summary>
+        /// Method to create data file for respective account.
+        /// This is where it will store the data for all of the user's accounts.
+        /// Not to be confused with the login data for this program, which is stored in UserData.txt.
+        /// </summary>
         static void CreateAccountDataFile(string username)
         {
             string filepath = GetFilePath(1);

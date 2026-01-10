@@ -81,7 +81,7 @@ namespace Memoria
         }
 
 
-        //Placeholder text events
+        // Placeholder text events
         private void RemoveUsernameText(object sender, RoutedEventArgs e) { if (Username_Textbox.Text == "Username") Username_Textbox.Text = null; }
         private void AddUsernameText(object sender, RoutedEventArgs e)
         {
